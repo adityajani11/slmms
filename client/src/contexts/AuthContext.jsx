@@ -1,3 +1,4 @@
+// client/src/contexts/AuthContext.jsx
 import React, { createContext, useState, useContext } from "react";
 import axios from "axios";
 
@@ -13,13 +14,17 @@ export const AuthProvider = ({ children }) => {
     () => localStorage.getItem("slmms_token") || null
   );
 
-  const login = async (username, password) => {
-    const res = await axios.post("/api/v1/login", { username, password });
+  const login = async (username, password, role) => {
+    const res = await axios.post(`/api/v1/${role}/login`, {
+      username,
+      password,
+    });
     const { token, user } = res.data;
+
     setToken(token);
-    setUser(user);
+    setUser({ ...user, role });
     localStorage.setItem("slmms_token", token);
-    localStorage.setItem("slmms_user", JSON.stringify(user));
+    localStorage.setItem("slmms_user", JSON.stringify({ ...user, role }));
     return user;
   };
 

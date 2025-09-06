@@ -1,15 +1,17 @@
-const express = require('express');
+const express = require("express");
 const router = express.Router();
-const authController = require('../controllers/authController');
-const { protect, authorize } = require('../middleware/auth');
+const authController = require("../controllers/authController");
+const { protect, authorize } = require("../middleware/auth");
 
-// Public routes
-router.post('/login', authController.login);
+// ==============================
+// Admin Authentication Routes
+// ==============================
 
-// First-time super admin registration (only works if no admin exists)
-router.post('/register-admin', authController.registerAdmin);
+// First-time Admin registration (works only if no Admin exists)
+router.post("/register-admin", authController.registerAdmin);
 
-// Admin-only register new users
-router.post('/register', protect, authorize('admin'), authController.register);
+// Admin login
+// ToDo: /admin/login => /login
+router.post("/admin/login", authController.loginAdmin);
 
 module.exports = router;

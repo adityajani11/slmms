@@ -1,9 +1,9 @@
-import React from 'react';
+import "../styles/loader.css";
 
 export default function Loader({ size = 8 }) {
   return (
-    <div className="flex items-center justify-center p-4">
-      <div className={`w-${size} h-${size} rounded-full animate-spin border-4 border-t-transparent`}></div>
+    <div className="loader-container flex items-center justify-center p-4">
+      <div className="loader"></div>
     </div>
   );
 }

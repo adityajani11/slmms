@@ -11,7 +11,6 @@ const userSchema = new mongoose.Schema({
   contactNumber: { type: String },
   gender: { type: String },
   role: { type: String, enum: ['admin','staff','student'], default: 'student' },
-  superAdmin: { type: Boolean, default: false },   // ✅ added field
   disabled: { type: Boolean, default: false },
 }, { timestamps: true });
 
